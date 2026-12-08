@@ -5,7 +5,7 @@ ResNet-50 + causal MS-TCN backbone, baselines (median, mode, HMM), bootstrap tes
 audit. Author: Banafsheh Adami.
 
 Part of the team project "Can Language Models Improve Surgical Phase Prediction? Training-Free LLM and VLM
-Refinement on Cholec80" (Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman; CAP 5516, UCF, Fall 2026).
+Refinement on Cholec80" (Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman; CAP 6614, UCF, Fall 2026).
 
 A frozen vision-language model (Qwen2.5-VL) reviews the doubtful segments of a surgical-phase
 timeline (ResNet-50 + causal MS-TCN, smoothed with an HMM). For each segment it gets frames from the
