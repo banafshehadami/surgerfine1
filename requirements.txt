@@ -1,1 +1,4 @@
+# Requirements of all three parts (see each part's README for GPU environments)
 -r hmm_vlm_refinement/requirements.txt
+-r Cholec80_Labels_Only/requirements.txt
+-r vlm_segment_refinement/requirements.txt

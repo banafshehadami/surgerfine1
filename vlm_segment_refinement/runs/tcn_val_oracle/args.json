@@ -1,0 +1,18 @@
+{
+  "packets": "runs/packets/tcn_val.jsonl",
+  "out": "runs/tcn_val_oracle",
+  "backend": "oracle",
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "base_url": "http://localhost:8000/v1",
+  "inputs": "image,preds,conf,timeline,rules,tools",
+  "tool_actions": false,
+  "frames": "data/frames",
+  "labels": "data/labels",
+  "allow_missing": false,
+  "limit": null,
+  "max_new_tokens": 256,
+  "max_pixels": null,
+  "attn_impl": null,
+  "seed": 0,
+  "prompt_version": "v1"
+}
