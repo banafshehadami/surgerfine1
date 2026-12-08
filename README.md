@@ -12,7 +12,8 @@ frozen, and the language model only reads its output.
 We compare three ways to do this:
 
 - **Whole-video LLM refiner.** We send one prompt per video with the predicted timeline (phase IDs and durations).
-  A large language model (LLM) returns a corrected timeline. We tested 19 LLMs, open and hosted.
+  A large language model (LLM) returns a corrected timeline. We tested 19 LLMs, open and hosted. We also tried two
+  richer prompts: labels + confidence scores, and labels + confidence + tool and anatomy cues (from YOLO and DeepLabV3).
 - **Segment VLM refiner.** A vision-language model (VLM), Qwen2.5-VL-7B, looks only at predicted segments shorter
   than 60 s, with and without video frames. A rule-based validator then decides whether to apply each new label.
 - **HMM + segment VLM refiner with reference frames.** We first smooth the TCN timeline with an HMM (a simple
@@ -69,6 +70,7 @@ Full tables:
 
 - `Cholec80_Labels_Only/Cholec80_Labels_Only_Results.csv` (all 19 LLMs, usable-reply counts)
 - `Cholec80_Labels_Only/Cholec80_Viterbi_Only_Results.csv`
+- `Cholec80_Confidence_And_Cues/Cholec80_Confidence_And_Cues_Results.csv` (confidence and cue prompts: 76 LLM rows + 2 raw)
 - `vlm_segment_refinement/runs/expected_results/` (VLM main table, validation ablations, validator decisions,
   help/hurt analysis)
 - `hmm_vlm_refinement/results/` (TCN baselines, HMM + VLM refinement, paired bootstrap, ablations)
@@ -82,19 +84,22 @@ surgerfine1-main/
 ├── hmm_vlm_refinement/           ResNet-50 + causal MS-TCN training, baselines (median, mode, HMM), HMM + VLM
 │                                 refinement with reference frames, bootstrap, ablations, audit → hmm_vlm_refinement/README.md
 ├── Cholec80_Labels_Only/         whole-video LLM refiner (19 LLMs) and Viterbi  → Cholec80_Labels_Only/README.md
+├── Cholec80_Confidence_And_Cues/ whole-video LLM refiner with confidence and tool/anatomy cues
+│                                 → Cholec80_Confidence_And_Cues/README.md
 └── vlm_segment_refinement/       segment VLM refiner with validator             → vlm_segment_refinement/README.md
 ```
 
 SurgicalMamba inference code: to be added by S. H. Arman.
 
 **Branches:** `main` = all parts; `banafsheh` = HMM + VLM refinement (B. Adami); `teammates` = whole-video LLM
-refiner and segment VLM refiner.
+refiner and segment VLM refiner; `add-confidence-and-cues` = confidence and cue prompts (Q. Liu).
 
 | Part | Created by | Uses (not modified, not redistributed) |
 |---|---|---|
 | ResNet-50 + causal MS-TCN backbone, baselines (median, mode, HMM), metrics (`hmm_vlm_refinement/`) | B. Adami (with Q. Liu, weeks 1–2). Own reimplementation in the style of TeCNO / MS-TCN; no code copied | PyTorch, torchvision ResNet-50 ImageNet weights |
 | SurgicalMamba backbone | S. H. Arman (inference code: to be added) | SurgicalMamba source (pinned commit) and released checkpoint, downloaded at run time; `mamba_ssm` wheel |
 | Whole-video LLM refiner (19 LLMs) and Viterbi (`Cholec80_Labels_Only/`) | Team: prompts, runners, parser, verifier, Viterbi decoder and saved replies | Open LLM weights from Hugging Face (pinned revisions in `model_revisions.tsv`), hosted APIs, Janus source for the Janus models |
+| Whole-video LLM with confidence and tool/anatomy cues (`Cholec80_Confidence_And_Cues/`) | Q. Liu: confidence and cue prompts, YOLO tool and DeepLabV3 anatomy cues, runs on both backbones, verifier | Same LLMs as above; YOLOv8 and DeepLabV3 checkpoints downloaded at run time |
 | Segment VLM refiner (`vlm_segment_refinement/`) | Method and validator design: B. Adami; implementation, Ollama runs with/without frames, validator statistics, oracle analysis: S. H. Arman | Qwen2.5-VL-7B through Ollama or Hugging Face transformers |
 | HMM + VLM refinement with reference frames, bootstrap, ablations, audit (`hmm_vlm_refinement/`) | B. Adami | Qwen2.5-VL-3B / 7B-Instruct through Hugging Face transformers, bitsandbytes 4-bit |
 
@@ -114,6 +119,8 @@ Then run the checks:
 cd Cholec80_Labels_Only
 python verify_labels_only.py --write-csv reproduced.csv            # 40 rows: 19 LLMs × 2 backbones + raw
 python verify_viterbi_only.py --write-csv reproduced_viterbi.csv   # Viterbi rows
+cd ../Cholec80_Confidence_And_Cues
+python verify_confidence_and_cues.py --write-csv reproduced.csv    # 78 rows: confidence and cue prompts
 cd ../vlm_segment_refinement                                       # needs data/labels (section 5)
 python scripts/make_tables.py                                      # → runs/results/*.md, *.csv
 diff runs/results/main_test.md runs/expected_results/main_test.md
