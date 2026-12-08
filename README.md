@@ -1,8 +1,8 @@
 # Can Language Models Improve Surgical Phase Prediction? Training-Free LLM and VLM Refinement on Cholec80
 
-CAP 5516 team project. Qingyang Liu, Banafsheh Adami, Shajedul Hasan Arman, University of Central Florida.
+CAP 5516 team project. Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman, University of Central Florida.
 
-This branch contains the HMM + segment VLM refinement part (B. Adami): a ResNet-50 + causal MS-TCN phase model,
+This repository contains the HMM + segment VLM refinement part (B. Adami): a ResNet-50 + causal MS-TCN phase model,
 classical baselines (median, mode, HMM), and a frozen vision-language model (Qwen2.5-VL 3B, or 7B in 4-bit) that
 reviews doubtful segments of the HMM-smoothed timeline. For each segment the VLM sees frames from the segment, one
 labelled reference frame per candidate phase (from training videos), the surrounding timeline, the model's
