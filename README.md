@@ -1,6 +1,6 @@
 # Can Language Models Improve Surgical Phase Prediction? Training-Free LLM and VLM Refinement on Cholec80
 
-CAP 5516 team project. Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman, University of Central Florida.
+CAP 6614 team project. Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman, University of Central Florida.
 
 A phase model labels every second of a laparoscopic cholecystectomy video with one of seven phases. We keep that
 model frozen and test whether language models can correct its mistakes **without any retraining**:
