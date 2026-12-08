@@ -1,0 +1,8 @@
+# CPU environment for every offline reproduction step in this repository (Python 3.10+):
+#   Cholec80_Labels_Only/verify_labels_only.py, verify_viterbi_only.py
+#   vlm_segment_refinement/scripts/*  (with Ollama for fresh VLM queries)
+# GPU environments are separate (see README.md, section 3):
+#   phase_backbones/tcn/requirements.txt, phase_backbones/surgicalmamba/requirements-mamba.txt,
+#   Cholec80_Labels_Only/requirements-gpu.txt
+-r Cholec80_Labels_Only/requirements.txt
+-r vlm_segment_refinement/requirements.txt
