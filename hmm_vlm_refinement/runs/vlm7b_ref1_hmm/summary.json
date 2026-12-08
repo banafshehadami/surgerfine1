@@ -1,0 +1,10 @@
+{
+ "videos": 32,
+ "queries": 147,
+ "applied": 73,
+ "invalid": 0,
+ "seconds": 402.3,
+ "vlm_calls": 147,
+ "s_per_call": 2.74,
+ "gpu_peak_gb": 6.48
+}

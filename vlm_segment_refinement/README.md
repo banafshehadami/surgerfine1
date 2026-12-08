@@ -1,7 +1,7 @@
 # Segment-level VLM relabeling of surgical phase predictions (Cholec80)
 
-Code for one part of the CAP 6414 team project *Training-Free Multimodal Reasoning for Joint Refinement of
-Surgical Phase and Instrument Predictions* (Qingyang Liu, Shajedul Hasan Arman, Banafsheh Adami,
+Code for one part of the CAP 5516 team project *Training-Free Multimodal Reasoning for Joint Refinement of
+Surgical Phase and Instrument Predictions* (Qingyang Liu, Banafsheh Adami, Shajedul Hasan Arman,
 University of Central Florida). This part covers proposal weeks 3–7: the VLM prompts, the deterministic
 validator, and the comparisons and ablations of the segment-level VLM refiner.
 
@@ -291,5 +291,4 @@ with 8 frames, i.e. about 40 min (text) and 2.4 h (frames) for the 866 TCN test 
 - **`surgrefine/`** and the Viterbi / GPT reference scores in `data/team_reference/`: team code and experiments
   (Q. Liu, B. Adami).
 - **Downloader:** uses `remotezip` (https://github.com/gtsystem/python-remotezip) for byte-range access to the ZIP.
-- **This part** (segment selection, evidence packets, prompts, backends, validator, baselines, evaluation and
-  table scripts): Shajedul Hasan Arman.
+- **This part:** Method and validator design: B. Adami. Implementation, runs and analysis in this folder: S. H. Arman.

@@ -1,7 +1,6 @@
-# Can language models improve surgical phase prediction? (Cholec80)
+# Can Language Models Improve Surgical Phase Prediction? Training-Free LLM and VLM Refinement on Cholec80
 
-CAP 6414 team project: *Training-Free Multimodal Reasoning for Joint Refinement of Surgical Phase and Instrument
-Predictions*. Qingyang Liu, Banafsheh Adami, Shajedul Hasan Arman, University of Central Florida.
+CAP 5516 team project. Qingyang Liu, Banafsheh Adami, Shajedul Hasan Arman, University of Central Florida.
 
 A phase model labels every second of a laparoscopic cholecystectomy video with one of seven phases. We keep that
 model frozen and test whether language models can correct its mistakes **without any retraining**:
@@ -10,6 +9,8 @@ model frozen and test whether language models can correct its mistakes **without
   the LLM returns a corrected timeline. 19 LLMs, open and hosted.
 - **Segment VLM refiner:** a vision-language model (Qwen2.5-VL-7B) reviews only predicted segments shorter than
   60 s, with and without video frames; a rule-based validator decides whether each relabel is applied.
+- **HMM + segment VLM refiner with reference frames:** Qwen2.5-VL (3B, or 7B in 4-bit) reviews doubtful segments of
+  the HMM-smoothed TCN timeline, with frames from the segment and one labelled reference frame per candidate phase.
 - **References:** raw predictions, Viterbi decoding, rules, and a label-using upper bound.
 
 All methods are scored on the same 32 held-out test videos (49–80), 76,757 one-second samples per backbone.
@@ -22,20 +23,21 @@ All methods are scored on the same 32 held-out test videos (49–80), 76,757 one
 surgerfine1-main/
 ├── README.md                     this file
 ├── requirements.txt              CPU environment for all offline reproduction steps
-├── phase_backbones/              the two frozen phase models (inputs to every refiner)  → phase_backbones/README.md
-│   ├── tcn/                      ResNet-50 + causal MS-TCN: data preparation, training, inference, evaluation
-│   └── surgicalmamba/            inference with the authors' released SurgicalMamba checkpoint
+├── hmm_vlm_refinement/           ResNet-50 + causal MS-TCN training, baselines (median, mode, HMM), HMM + VLM
+│                                 refinement with reference frames, bootstrap, ablations, audit → hmm_vlm_refinement/README.md
 ├── Cholec80_Labels_Only/         whole-video LLM refiner (19 LLMs) and Viterbi  → Cholec80_Labels_Only/README.md
 └── vlm_segment_refinement/       segment VLM refiner with validator             → vlm_segment_refinement/README.md
 ```
 
+SurgicalMamba inference code: to be added by S. H. Arman.
+
 | Part | Created by | Uses (not modified, not redistributed) |
 |---|---|---|
-| `phase_backbones/tcn/` | Team (proposal weeks 1–2: Q. Liu, B. Adami). Own reimplementation in the style of TeCNO / MS-TCN; no code copied | PyTorch, torchvision ResNet-50 ImageNet weights |
-| `phase_backbones/surgicalmamba/` | Team: `run_inference.py`, `tools/get_surgicalmamba.sh` | SurgicalMamba source (pinned commit) and released checkpoint, downloaded at run time; `mamba_ssm` wheel |
-| `Cholec80_Labels_Only/` | Team: prompts, runners, parser, verifier, Viterbi decoder and saved replies | Open LLM weights from Hugging Face (pinned revisions in `model_revisions.tsv`), hosted APIs, Janus source for the Janus models |
-| `vlm_segment_refinement/` | Team (proposal weeks 3–7: S. H. Arman): segment selection, evidence packets, prompts, validator, baselines, evaluation | Qwen2.5-VL-7B through Ollama or Hugging Face transformers |
-| `surgrefine/` (copied into each part) | Team (weeks 1–2): Cholec80 constants, label reader, metrics; identical copies so each part runs alone | NumPy |
+| ResNet-50 + causal MS-TCN backbone, baselines (median, mode, HMM), metrics (`hmm_vlm_refinement/`) | B. Adami (with Q. Liu, weeks 1–2). Own reimplementation in the style of TeCNO / MS-TCN; no code copied | PyTorch, torchvision ResNet-50 ImageNet weights |
+| SurgicalMamba backbone | S. H. Arman (inference code: to be added) | SurgicalMamba source (pinned commit) and released checkpoint, downloaded at run time; `mamba_ssm` wheel |
+| Whole-video LLM refiner (19 LLMs) and Viterbi (`Cholec80_Labels_Only/`) | Team: prompts, runners, parser, verifier, Viterbi decoder and saved replies (TODO: team to confirm individual credit) | Open LLM weights from Hugging Face (pinned revisions in `model_revisions.tsv`), hosted APIs, Janus source for the Janus models |
+| Segment VLM refiner (`vlm_segment_refinement/`) | Method and validator design: B. Adami; implementation, Ollama runs with/without frames, validator statistics, oracle analysis: S. H. Arman | Qwen2.5-VL-7B through Ollama or Hugging Face transformers |
+| HMM + VLM refinement with reference frames, bootstrap, ablations, audit (`hmm_vlm_refinement/`) | B. Adami | Qwen2.5-VL-3B / 7B-Instruct through Hugging Face transformers, bitsandbytes 4-bit |
 
 No third-party source code is included in this repository, so there are no third-party license files to carry.
 Downloaded components keep their own terms: Cholec80 is CC BY-NC-SA 4.0 (non-commercial); model weights follow
@@ -58,8 +60,8 @@ Optional environments for re-running models (details in each part's README):
 
 | To re-run | Environment |
 |---|---|
-| TCN training / inference | `pip install -r phase_backbones/tcn/requirements.txt` (PyTorch ≥ 2.2, one GPU recommended) |
-| SurgicalMamba inference | Linux, Python 3.11, CUDA 12, PyTorch 2.5.1, `phase_backbones/surgicalmamba/requirements-mamba.txt` |
+| TCN training / inference, HMM + VLM refinement | `pip install -r hmm_vlm_refinement/requirements.txt` (PyTorch, one GPU; 16 GB is enough for the 7B model in 4-bit) |
+| SurgicalMamba inference | SurgicalMamba inference code: to be added by S. H. Arman |
 | Open LLMs (whole-video) | Linux, Python 3.11, CUDA 12.6, `Cholec80_Labels_Only/requirements-gpu.txt`, 48–80 GB GPU |
 | Hosted LLMs | your own `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` (never stored in this repository) |
 | Segment VLM | Ollama with `qwen2.5vl:7b` (any Mac or PC), or an NVIDIA GPU with ≥ 24 GB |
@@ -90,7 +92,7 @@ python scripts/extract_frames.py --ids 41-80                  # → data/frames/
 ```
 
 The downloader fetches single files from the official ZIP with HTTP byte ranges, resumes after interruption and
-checks every file's CRC. For TCN training, the full dataset is needed (`phase_backbones/tcn/scripts/prepare_cholec80.py`).
+checks every file's CRC. For TCN training, the full dataset is needed (`hmm_vlm_refinement/scripts/prepare_cholec80.py`).
 
 ---
 
@@ -100,14 +102,14 @@ Only the TCN was trained by the team. SurgicalMamba uses the authors' released c
 training-free.
 
 ```bash
-cd phase_backbones/tcn
+cd hmm_vlm_refinement
 python scripts/prepare_cholec80.py --root /path/to/cholec80 --out data --size 250 --workers 8
 python scripts/train_framenet.py --data data --out runs/base --epochs 4 --batch 64    # ResNet-50, ~1–2 h on 1 GPU
 python scripts/train_tcn.py --base runs/base --data data --epochs 100                  # causal MS-TCN, minutes
 ```
 
 Checkpoints are selected on validation videos 41–48. The trained checkpoints are not distributed; the exact
-predictions they produced are included (see `phase_backbones/README.md`).
+predictions they produced are included (see `hmm_vlm_refinement/README.md` for the full pipeline: `jobs/01_base.slurm`).
 
 ---
 
@@ -115,8 +117,10 @@ predictions they produced are included (see `phase_backbones/README.md`).
 
 ```bash
 # Phase models → per-second predictions (.npz)
-python phase_backbones/tcn/scripts/train_tcn.py ...            # writes runs/base/pred_tcn/ (see above)
-python phase_backbones/surgicalmamba/run_inference.py ...      # see phase_backbones/README.md, section 2
+python hmm_vlm_refinement/scripts/train_tcn.py ...             # writes runs/base/pred_tcn/ (see above)
+# SurgicalMamba inference code: to be added by S. H. Arman.
+
+# HMM + VLM refinement with reference frames: see hmm_vlm_refinement/README.md (jobs/04_val_improve.sh, jobs/05_test_improve.sh)
 
 # Whole-video LLM refiner: one model, one backbone (preview without --execute)
 cd Cholec80_Labels_Only
@@ -173,11 +177,25 @@ Accuracy / Jaccard / precision / recall, and F1@50, in %:
 Full tables: `Cholec80_Labels_Only/Cholec80_Labels_Only_Results.csv` (all 19 LLMs, usable-reply counts),
 `Cholec80_Labels_Only/Cholec80_Viterbi_Only_Results.csv`, `vlm_segment_refinement/runs/expected_results/`
 (VLM main table, validation ablations, validator decisions, help/hurt analysis),
-`phase_backbones/*/expected_results/` (backbones).
+`hmm_vlm_refinement/results/` (TCN baselines, HMM + VLM refinement, paired bootstrap, ablations).
 
 Main findings: the best text-only LLM (Gemini) improves on both raw backbones and is close to Viterbi (higher
 Jaccard on SurgicalMamba, lower on TCN), but most of the 19 LLMs do not improve on the raw predictions; giving raw frames to a local 7B VLM lowered per-second metrics; and
 the gap to the upper bound shows that the bottleneck is the model's judgement, not which segments are reviewed.
+
+### HMM + segment VLM refinement with reference frames (`hmm_vlm_refinement/`)
+
+TCN backbone smoothed with an HMM; the VLM refines the HMM timeline. Accuracy, Edit score and segmental F1@25, in %
+(test videos 49–80):
+
+| Method | Acc | Edit | F1@25 |
+|---|---|---|---|
+| HMM | 90.8 | 68.1 | 78.6 |
+| HMM + VLM (Qwen2.5-VL-7B, 4-bit) + 1 reference frame per phase | 91.0 | 79.5 | 87.2 |
+| Difference (paired bootstrap over 32 test videos) | +0.17 [-1.13, +1.48], p = 0.80 | +11.4 [5.7, 16.8], p < 0.001 | +8.6 [5.2, 12.0], p < 0.001 |
+
+Edit and F1@25 improve significantly; accuracy does not, and a mode filter on the TCN remains the most accurate
+(91.7). Full tables: `hmm_vlm_refinement/results/`.
 
 ---
 
@@ -185,10 +203,11 @@ the gap to the upper bound shows that the bottleneck is the model's judgement, n
 
 | Component | Final configuration |
 |---|---|
-| TCN | ResNet-50 (ImageNet-1K V2), 4 epochs, batch 64, lr 1e-4; causal MS-TCN 2×10 layers, 64 ch, 100 epochs, lr 5e-4; best validation checkpoint. No fixed seed in the original run |
+| TCN (`hmm_vlm_refinement/`) | ResNet-50 (ImageNet-1K V2), 4 epochs, batch 64, lr 1e-4; causal MS-TCN 2×10 layers, 64 ch, 100 epochs, lr 5e-4; best validation checkpoint. No fixed seed in the original run |
 | SurgicalMamba | released `cholec80_release.pt`, upstream commit `f7708e7f…`, 1 fps, 224×224; no training |
 | Viterbi | transitions estimated from ground truth of videos 1–40 (pseudocount 0.5); transition weight 4.0 chosen on videos 41–48 (`Cholec80_Labels_Only/viterbi_only/frozen_config.json`) |
 | Whole-video LLMs | labels-only prompt (`exact_prompts/`); open models: greedy decoding, JSON-grammar-constrained output (xgrammar), Qwen3.5 thinking off, pinned revisions (`model_revisions.tsv`); hosted models: provider defaults, with low reasoning effort for Claude and Gemini and JSON-schema output where offered (`whole_timeline_raw_panel/provider.py`); invalid replies keep the raw labels |
+| HMM + VLM with reference frames | Qwen2.5-VL-7B-Instruct, bitsandbytes 4-bit, 1 labelled reference frame per candidate phase (training videos, seed 0), prompt v1, threshold 0.8, segments < 60 s, on the HMM timeline; chosen on validation videos 41–48 and pre-registered before the test run |
 | Segment VLM | Qwen2.5-VL-7B-Instruct, 4-bit Q4_K_M via Ollama, context 8,192; segments < 60 s; prompt v2; validator τ = 0.8 with phase-order check; greedy decoding, seed 0; settings frozen on validation videos 41–48 before one test run (`vlm_segment_refinement/runs/expected_results/settings.json`) |
 
 ---

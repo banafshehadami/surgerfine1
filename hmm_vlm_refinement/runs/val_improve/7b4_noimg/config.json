@@ -1,0 +1,27 @@
+{
+ "min_len": 60,
+ "tau": 0.6,
+ "frames_per_query": 3,
+ "context_sec": 600,
+ "causal": false,
+ "threshold": 0.8,
+ "max_queries": 30,
+ "use_image": false,
+ "use_timeline": true,
+ "use_rules": true,
+ "use_conf": true,
+ "use_tools": true,
+ "refine_tools": false,
+ "restrict": true,
+ "tool_band": [
+  0.3,
+  0.7
+ ],
+ "prompt": "v1",
+ "ref_frames": 0,
+ "votes": 1,
+ "seed": 0,
+ "backend": "Qwen/Qwen2.5-VL-7B-Instruct+bnb4",
+ "pred": "runs/base/pred_tcn",
+ "init": "runs/bl_tcn/hmm"
+}
