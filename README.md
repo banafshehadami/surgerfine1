@@ -1,6 +1,6 @@
 # Can Language Models Improve Surgical Phase Prediction? Training-Free LLM and VLM Refinement on Cholec80
 
-CAP 6614 team project. Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman, University of Central Florida.
+Banafsheh Adami, Qingyang Liu, Shajedul Hasan Arman, University of Central Florida.
 
 ## 1. What this project does
 
