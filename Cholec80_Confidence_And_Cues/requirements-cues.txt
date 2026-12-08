@@ -1,0 +1,7 @@
+# Optional: regenerate visual cues from the Cholec80 frame archive on CUDA.
+-r requirements-gpu.txt
+ultralytics==8.4.21
+opencv-python-headless==4.13.0.92
+ultralytics-thop==2.0.18
+polars==1.39.3
+polars-runtime-32==1.39.3

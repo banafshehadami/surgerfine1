@@ -1,0 +1,79 @@
+Backbone,LLM,Method,Qwen3.5 thinking mode,Test videos,Usable LLM replies,Accuracy (%),Jaccard (%),Precision (%),Recall (%),F1@50 (%) - diagnostic only
+SurgicalMamba,No LLM,Raw backbone,,32,,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,GPT-6.2 Sol,LLM: labels + confidence,,32,32,94.864959,83.319485,90.829714,90.681101,83.839230
+SurgicalMamba,GPT-6.2 Sol,LLM: labels + confidence + tools + anatomy,,32,32,95.258148,84.117115,90.976507,91.370982,
+SurgicalMamba,Claude Sonnet 5.5,LLM: labels + confidence,,32,25,94.618374,81.537363,88.833844,90.118171,64.473524
+SurgicalMamba,Claude Sonnet 5.5,LLM: labels + confidence + tools + anatomy,,32,27,93.980469,79.904593,87.052277,88.081970,
+SurgicalMamba,Gemini 3.1 Pro Preview,LLM: labels + confidence,,32,32,94.994799,83.672369,91.511049,90.942340,90.335147
+SurgicalMamba,Gemini 3.1 Pro Preview,LLM: labels + confidence + tools + anatomy,,32,32,94.607089,81.726471,89.215145,89.931473,
+SurgicalMamba,idefics3-8b,LLM: labels + confidence,,32,6,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,idefics3-8b,LLM: labels + confidence + tools + anatomy,,32,13,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,internvl3.5-1b,LLM: labels + confidence,,32,0,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,internvl3.5-1b,LLM: labels + confidence + tools + anatomy,,32,0,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,internvl3.5-4b,LLM: labels + confidence,,32,12,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,internvl3.5-4b,LLM: labels + confidence + tools + anatomy,,32,11,94.479707,81.140257,88.338792,89.708076,
+SurgicalMamba,internvl3.5-8b,LLM: labels + confidence,,32,23,94.192041,80.838094,87.934942,89.321256,53.361180
+SurgicalMamba,internvl3.5-8b,LLM: labels + confidence + tools + anatomy,,32,14,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,janus-1.3b,LLM: labels + confidence,,32,0,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,janus-1.3b,LLM: labels + confidence + tools + anatomy,,32,0,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,janus-pro-7b,LLM: labels + confidence,,32,0,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,janus-pro-7b,LLM: labels + confidence + tools + anatomy,,32,0,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,llama3.2-11b,LLM: labels + confidence,,32,17,93.316068,79.163469,86.172864,87.728043,52.798958
+SurgicalMamba,llama3.2-11b,LLM: labels + confidence + tools + anatomy,,32,2,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,llava-next-mistral-7b,LLM: labels + confidence,,32,4,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,llava-next-mistral-7b,LLM: labels + confidence + tools + anatomy,,32,0,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,llava-onevision-7b,LLM: labels + confidence,,32,0,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,llava-onevision-7b,LLM: labels + confidence + tools + anatomy,,32,0,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,llava-onevision-s1-7b,LLM: labels + confidence,,32,0,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,llava-onevision-s1-7b,LLM: labels + confidence + tools + anatomy,,32,0,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,molmo2-8b,LLM: labels + confidence,,32,25,94.278669,80.340898,87.977112,88.979741,52.958688
+SurgicalMamba,molmo2-8b,LLM: labels + confidence + tools + anatomy,,32,18,94.500319,81.238066,88.321099,89.900786,
+SurgicalMamba,qwen2.5-vl-7b,LLM: labels + confidence,,32,21,94.499440,81.233495,88.320467,89.901753,53.332985
+SurgicalMamba,qwen2.5-vl-7b,LLM: labels + confidence + tools + anatomy,,32,10,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,qwen3-vl-4b,LLM: labels + confidence,,32,24,94.503065,81.242002,88.325578,89.905148,53.332985
+SurgicalMamba,qwen3-vl-4b,LLM: labels + confidence + tools + anatomy,,32,25,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,qwen3-vl-8b,LLM: labels + confidence,,32,6,94.503065,81.242002,88.325578,89.905148,53.723610
+SurgicalMamba,qwen3-vl-8b,LLM: labels + confidence + tools + anatomy,,32,14,94.503065,81.242002,88.325578,89.905148,
+SurgicalMamba,qwen3.5-27b,LLM: labels + confidence,Thinking off,32,22,94.301390,81.597241,88.722727,89.596572,64.996555
+SurgicalMamba,qwen3.5-27b,LLM: labels + confidence + tools + anatomy,Thinking off,32,21,93.852563,79.565851,86.512380,88.259502,
+SurgicalMamba,qwen3.5-9b,LLM: labels + confidence,Thinking off,32,16,94.173228,80.752269,87.769300,89.405409,54.434371
+SurgicalMamba,qwen3.5-9b,LLM: labels + confidence + tools + anatomy,Thinking off,32,12,94.441500,81.078669,88.141613,89.773732,
+TCN,No LLM,Raw backbone,,32,,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,GPT-6.2 Sol,LLM: labels + confidence,,32,32,91.745376,78.658703,87.224203,89.859172,73.490449
+TCN,GPT-6.2 Sol,LLM: labels + confidence + tools + anatomy,,32,32,92.116676,80.169115,87.978949,90.560989,
+TCN,Claude Sonnet 5.5,LLM: labels + confidence,,32,18,91.167358,76.856760,85.526869,88.560957,45.127441
+TCN,Claude Sonnet 5.5,LLM: labels + confidence + tools + anatomy,,32,17,90.266369,74.891847,84.297774,87.131578,
+TCN,Gemini 3.1 Pro Preview,LLM: labels + confidence,,32,27,91.920955,79.022063,87.543259,89.935587,75.611982
+TCN,Gemini 3.1 Pro Preview,LLM: labels + confidence + tools + anatomy,,32,30,92.087730,77.170365,86.258510,87.565032,
+TCN,idefics3-8b,LLM: labels + confidence,,32,5,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,idefics3-8b,LLM: labels + confidence + tools + anatomy,,32,8,91.156660,76.960947,85.641099,88.599148,
+TCN,internvl3.5-1b,LLM: labels + confidence,,32,0,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,internvl3.5-1b,LLM: labels + confidence + tools + anatomy,,32,0,91.156660,76.960947,85.641099,88.599148,
+TCN,internvl3.5-4b,LLM: labels + confidence,,32,14,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,internvl3.5-4b,LLM: labels + confidence + tools + anatomy,,32,15,91.122236,76.902982,85.598576,88.562319,
+TCN,internvl3.5-8b,LLM: labels + confidence,,32,17,90.488435,76.130547,84.654442,87.800427,41.297059
+TCN,internvl3.5-8b,LLM: labels + confidence + tools + anatomy,,32,14,91.156660,76.978063,85.658290,88.599148,
+TCN,janus-1.3b,LLM: labels + confidence,,32,0,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,janus-1.3b,LLM: labels + confidence + tools + anatomy,,32,0,91.156660,76.960947,85.641099,88.599148,
+TCN,janus-pro-7b,LLM: labels + confidence,,32,0,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,janus-pro-7b,LLM: labels + confidence + tools + anatomy,,32,0,91.156660,76.960947,85.641099,88.599148,
+TCN,llama3.2-11b,LLM: labels + confidence,,32,10,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,llama3.2-11b,LLM: labels + confidence + tools + anatomy,,32,2,91.156660,76.960947,85.641099,88.599148,
+TCN,llava-next-mistral-7b,LLM: labels + confidence,,32,4,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,llava-next-mistral-7b,LLM: labels + confidence + tools + anatomy,,32,0,91.156660,76.960947,85.641099,88.599148,
+TCN,llava-onevision-7b,LLM: labels + confidence,,32,0,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,llava-onevision-7b,LLM: labels + confidence + tools + anatomy,,32,0,91.156660,76.960947,85.641099,88.599148,
+TCN,llava-onevision-s1-7b,LLM: labels + confidence,,32,0,91.156660,76.960947,85.641099,88.599148,39.590892
+TCN,llava-onevision-s1-7b,LLM: labels + confidence + tools + anatomy,,32,0,91.156660,76.960947,85.641099,88.599148,
+TCN,molmo2-8b,LLM: labels + confidence,,32,14,91.149987,76.988864,85.810018,88.542842,39.938115
+TCN,molmo2-8b,LLM: labels + confidence + tools + anatomy,,32,13,91.156660,76.960947,85.641099,88.599148,
+TCN,qwen2.5-vl-7b,LLM: labels + confidence,,32,21,91.078392,76.078586,85.095087,88.083506,39.230773
+TCN,qwen2.5-vl-7b,LLM: labels + confidence + tools + anatomy,,32,11,91.076679,76.089746,85.120266,88.078315,
+TCN,qwen3-vl-4b,LLM: labels + confidence,,32,22,91.156660,76.960947,85.641099,88.599148,39.610135
+TCN,qwen3-vl-4b,LLM: labels + confidence + tools + anatomy,,32,27,91.156660,76.960947,85.641099,88.599148,
+TCN,qwen3-vl-8b,LLM: labels + confidence,,32,12,91.156660,76.961833,85.644176,88.599148,40.142363
+TCN,qwen3-vl-8b,LLM: labels + confidence + tools + anatomy,,32,13,91.156660,76.960947,85.641099,88.599148,
+TCN,qwen3.5-27b,LLM: labels + confidence,Thinking off,32,18,90.646589,76.254139,85.102108,87.581868,47.377774
+TCN,qwen3.5-27b,LLM: labels + confidence + tools + anatomy,Thinking off,32,18,91.018958,75.752830,84.678249,86.810486,
+TCN,qwen3.5-9b,LLM: labels + confidence,Thinking off,32,19,91.033195,76.615029,85.631545,88.178672,39.640496
+TCN,qwen3.5-9b,LLM: labels + confidence + tools + anatomy,Thinking off,32,11,91.154790,76.956771,85.636580,88.598377,
