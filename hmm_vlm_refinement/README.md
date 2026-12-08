@@ -51,10 +51,11 @@ The jobs run as SLURM scripts (`sbatch jobs/01_base.slurm`) or directly (`bash j
 | `jobs/01_base.slurm` | 1-fps frames, ResNet-50, TCN, classical baselines (median, mode, HMM, ...). ~3-5 h on one GPU |
 | `jobs/02_pilot.slurm` | VLM pilot on 2 validation videos; read its output before job 03 |
 | `jobs/03_vlm.slurm` | all VLM runs, ablations and tables (`run_all.sh`); resumable |
-| `jobs/04_val_improve.sh`, `jobs/05_test_improve.sh` | 7B 4-bit and reference-frame variants on validation, then the pre-registered test runs (main result above) |
+| `jobs/04_val_improve.sh`, `jobs/05_test_improve.sh` | 7B 4-bit and reference-frame variants on validation, then the test runs with settings fixed on validation (main result above) |
 
-Split: videos 1-40 train, 41-48 validation, 49-80 test. VLM answers are cached in `runs/vlm_cache.jsonl`,
-so re-running a configuration costs nothing. `python scripts/paired_bootstrap.py` produces the significance tests.
+Split: videos 1-40 train, 41-48 validation, 49-80 test. `runs/vlm_cache.jsonl` holds the raw VLM replies used for the reported results.
+Cache keys include absolute frame paths, so a rerun from a different folder queries the model again.
+`python scripts/paired_bootstrap.py` produces the significance tests.
 
 ## Layout
 
@@ -64,5 +65,5 @@ scripts/     data preparation, training, refinement, evaluation, tables and figu
 jobs/        the job scripts above;  run_all.sh  every experiment in order
 tests/       synthetic data + end-to-end smoke test
 results/     result tables (.md / .csv)
-runs/        per-run config.json, summary.json, queries.jsonl, audit sheets; vlm_cache.jsonl = cached VLM answers
+runs/        per-run config.json, summary.json, queries.jsonl, audit sheets; vlm_cache.jsonl = the raw VLM replies used for the reported results
 ```

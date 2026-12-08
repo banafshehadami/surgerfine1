@@ -11,7 +11,7 @@
 
 ## Improvements (Nov 24): reference frames and a 4-bit 7B model, test, reference = HMM
 
-Pre-registered before these test runs: `results/preregistration.md` (primary = 7B-4bit + 1 ref frame).
+Settings were fixed on validation videos 41-48 before the test run (primary = 7B-4bit + 1 ref frame).
 Settings as the main run (prompt v1, threshold 0.8, min_len 60, on HMM, max 60 queries/video). 7B = Qwen2.5-VL-7B-Instruct
 in 4-bit bitsandbytes NF4; ref frames = labelled frames of each candidate phase from training videos 1-40.
 

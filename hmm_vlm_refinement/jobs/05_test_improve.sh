@@ -1,5 +1,5 @@
 #!/bin/bash
-# TEST runs of the variants pre-registered in results/preregistration.md (written before this job ran).
+# TEST runs of the improved variants; settings were fixed on validation videos 41-48 before the test run.
 # Same settings as the main run vlm_hmm (run_all.sh): prompt v1, threshold 0.8, min_len 60, on HMM, max 60 queries/video.
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"; source jobs/env.sh

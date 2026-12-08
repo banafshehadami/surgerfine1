@@ -1,7 +1,7 @@
 # Segment-level VLM relabeling of surgical phase predictions (Cholec80)
 
-Code for one part of the CAP 5516 team project *Training-Free Multimodal Reasoning for Joint Refinement of
-Surgical Phase and Instrument Predictions* (Qingyang Liu, Banafsheh Adami, Shajedul Hasan Arman,
+Code for one part of the CAP 5516 team project *Can Language Models Improve Surgical Phase Prediction? Training-Free
+LLM and VLM Refinement on Cholec80* (Qingyang Liu, Banafsheh Adami, Shajedul Hasan Arman,
 University of Central Florida). This part covers proposal weeks 3–7: the VLM prompts, the deterministic
 validator, and the comparisons and ablations of the segment-level VLM refiner.
 
