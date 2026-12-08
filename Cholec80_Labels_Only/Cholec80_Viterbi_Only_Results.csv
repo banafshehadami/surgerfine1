@@ -1,3 +1,0 @@
-Backbone,LLM,Method,Qwen3.5 thinking mode,Test videos,Usable LLM replies,Accuracy (%),Jaccard (%),Precision (%),Recall (%),F1@50 (%) - diagnostic only
-SurgicalMamba,No LLM,Viterbi alone,,32,,95.039070,83.841396,91.899805,90.746725,90.930851
-TCN,No LLM,Viterbi alone,,32,,91.773446,80.966095,89.641465,90.132840,84.369380

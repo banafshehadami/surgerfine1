@@ -1,0 +1,18 @@
+# Data, frames, model weights and caches (not committed)
+data/
+frames/
+.hf_cache/
+logs/
+backup_nov25/
+*.zip
+*.npz
+*.pt
+*.pth
+*.safetensors
+__pycache__/
+*.pyc
+*.bak*
+# Local tool/config files
+.mcp.json
+.env
+results/preregistration.md

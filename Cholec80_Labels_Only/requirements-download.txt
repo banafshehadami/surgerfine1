@@ -1,2 +1,0 @@
-# Optional CLI for downloading pinned model snapshots without GPU packages.
-huggingface_hub==1.31.0

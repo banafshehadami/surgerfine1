@@ -1,0 +1,13 @@
+numpy
+scipy
+pillow
+torch>=2.2
+torchvision
+# VLM backends (only needed for scripts/refine.py with --backend hf / openai)
+transformers>=4.51
+accelerate
+openai
+bitsandbytes        # --quant 4bit (7B model on a 16 GB GPU)
+matplotlib          # figures (scripts/make_figs.py)
+# optional, fastest way to serve Qwen2.5-VL on a GPU node:
+# vllm
