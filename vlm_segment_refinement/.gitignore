@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/cholec80/*
+data/frames/*
+data/labels/*
+!data/*/.gitkeep
+runs/*/pred_tau*/
+runs/results/
+logs/

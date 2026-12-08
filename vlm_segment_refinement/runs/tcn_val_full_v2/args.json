@@ -1,0 +1,18 @@
+{
+  "packets": "runs/packets/tcn_val.jsonl",
+  "out": "runs/tcn_val_full_v2",
+  "backend": "openai",
+  "model": "qwen2.5vl-8k",
+  "base_url": "http://localhost:11434/v1",
+  "inputs": "image,preds,conf,timeline,rules,tools",
+  "tool_actions": false,
+  "prompt": "v2",
+  "frames": "data/frames",
+  "labels": "data/labels",
+  "allow_missing": false,
+  "limit": null,
+  "max_new_tokens": 256,
+  "max_pixels": null,
+  "attn_impl": null,
+  "seed": 0
+}
